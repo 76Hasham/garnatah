@@ -1,0 +1,22 @@
+{
+  "name": "phonedrive",
+  "version": "1.0.0",
+  "description": "Self-hosted cloud drive (MEGA/Google Drive style) that runs on an Android phone via Termux",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.0.0",
+    "nodemailer": "^10.6.7",
+    "qrcode": "^1.5.4",
+    "yazl": "^3.3.1"
+  }
+}

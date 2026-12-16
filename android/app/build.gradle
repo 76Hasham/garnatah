@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signing key lives next to the project (keystore.properties + garnatah-release.jks).
+// build.ps1 creates them the first time. BACK THEM UP: without them you can't publish updates.
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'site.garnatah.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'site.garnatah.app'
+        minSdk 26           // Android 8.0
+        targetSdk 35        // Android 15
+        versionCode 8
+        versionName '1.7'
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    dependenciesInfo {
+        includeInApk false      // no Google Play dependency metadata in the APK
+        includeInBundle false
+    }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garnatah</title>
+  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/logo.svg?v=21" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-180.png?v=21">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+    <input type="search" id="search" placeholder="Search your files and folders">
+    <div class="me">
+      <a href="/account" class="btn" id="accountLink" title="Account & security"><span id="email" class="hide-sm"></span><span class="show-sm acct-ico"></span></a>
+      <a href="/clip" id="clipLink" class="btn hidden" title="Send text between your devices (PC and phone)">Clipboard</a>
+      <a href="/admin" id="adminLink" class="btn hidden">Admin</a>
+      <button id="logout">Log out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="side" id="side">
+      <a data-view="drive" class="nav-item" data-icon="folder"><span>My Drive</span></a>
+      <a data-view="recent" class="nav-item" data-icon="clock"><span>Recent</span></a>
+      <a data-view="starred" class="nav-item" data-icon="star"><span>Starred</span></a>
+      <a data-view="trash" class="nav-item" data-icon="trash"><span>Trash</span></a>
+      <div class="quota side-quota"><span id="quotaText"></span><div class="bar"><div id="quotaBar"></div></div></div>
+    </nav>
+
+    <main>
+      <div class="toolbar">
+        <div class="crumbs" id="crumbs"></div>
+        <div class="tools">
+          <select id="filter" title="Show">
+            <option value="all">All types</option>
+            <option value="image">Photos</option>
+            <option value="video">Videos</option>
+            <option value="audio">Audio</option>
+            <option value="doc">Documents</option>
+            <option value="archive">Archives</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="sort" title="Sort">
+            <option value="name-asc">Name A→Z</option>
+            <option value="name-desc">Name Z→A</option>
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="size-desc">Largest first</option>
+            <option value="size-asc">Smallest first</option>
+          </select>
+          <button id="viewToggle" title="Switch view">Grid</button>
+          <button id="newFolder" class="drive-only" data-icon="plus">Folder</button>
+          <button class="primary drive-only" id="uploadBtn" data-icon="upload">Upload</button>
+          <button id="emptyTrash" class="danger trash-only hidden">Empty Trash</button>
+        </div>
+        <input type="file" id="fileInput" multiple class="hidden">
+        <input type="file" id="folderInput" webkitdirectory multiple class="hidden">
+      </div>
+      <div class="quota mobile-quota"><span id="quotaText2"></span><div class="bar"><div id="quotaBar2"></div></div></div>
+
+      <div class="selbar hidden" id="selbar">
+        <button id="selClear" title="Clear selection">✕</button>
+        <span id="selCount"></span>
+        <div class="sel-actions" id="selActions"></div>
+      </div>
+      <div class="banner hidden" id="banner"></div>
+
+      <div class="grid hidden" id="grid"></div>
+      <table id="table">
+        <thead><tr>
+          <th class="chk"><input type="checkbox" id="selAll" title="Select all"></th>
+          <th>Name</th><th class="num hide-sm">Size</th><th class="num hide-sm" id="dateHead">Added</th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty hidden" id="empty"></div>
+    </main>
+  </div>
+
+  <div class="drop hidden" id="drop">Drop files or folders to upload</div>
+  <div class="uploads hidden" id="uploads"></div>
+  <div class="modal hidden" id="modal"></div>
+  <script src="/icons.js?v=21"></script>
+  <script src="/player.js?v=21"></script>
+  <script src="/drive.js?v=21"></script>
+</body>
+</html>

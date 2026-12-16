@@ -1,0 +1,8 @@
+# Never commit secrets or user data
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+*.log
+*.zip

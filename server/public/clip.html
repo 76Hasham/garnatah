@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garnatah — Clipboard</title>
+  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/logo.svg?v=21" type="image/svg+xml">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+    <div class="me"><a href="/drive" class="btn">← Back to my drive</a></div>
+  </header>
+  <main class="admin account clip-page">
+    <h1 class="page-title">Clipboard</h1>
+    <p class="muted">Send text between your devices. Paste a command here on the PC, then open <b>Clipboard</b> in the Garnatah app: it is copied to the phone's clipboard, ready to paste into Termux (long-press, Paste). It works the other way round too.</p>
+    <section class="admin-box">
+      <textarea id="text" rows="5" spellcheck="false" placeholder="Paste or type text here…"></textarea>
+      <div class="row-btns">
+        <button class="primary" id="send">Send to my devices</button>
+        <button id="pasteSend" title="Reads your PC clipboard and sends it">Paste &amp; send</button>
+        <span class="muted hint">Ctrl+Enter sends</span>
+      </div>
+    </section>
+    <section class="admin-box">
+      <div class="admin-head"><h2>Recent</h2><button id="clearAll" class="danger">Clear all</button></div>
+      <div id="list" class="clip-list"></div>
+      <p class="muted" id="empty" hidden>Nothing yet. Anything you send from the PC or the app shows up here on all your devices.</p>
+    </section>
+  </main>
+  <script src="/icons.js?v=21"></script>
+  <script src="/clip.js?v=21"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garnatah — Admin</title>
+  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/logo.svg?v=21" type="image/svg+xml">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah <span class="admin-tag">Admin</span></div>
+    <div class="me"><a href="/drive" class="btn">← Back to my drive</a></div>
+  </header>
+  <main class="admin">
+    <section class="cards" id="cards"></section>
+    <div class="warn hidden" id="warn"></div>
+    <section class="admin-box">
+      <div class="admin-head">
+        <h2>Users</h2>
+        <input type="search" id="filter" placeholder="Filter by email">
+      </div>
+      <div class="table-wrap">
+        <table class="users">
+          <thead><tr><th>User</th><th>Storage</th><th class="num">Files</th><th class="hide-sm">Joined</th><th class="hide-sm">Last sign-in</th><th></th></tr></thead>
+          <tbody id="users"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="admin-box">
+      <div class="admin-head">
+        <h2>Security log</h2>
+        <select id="evFilter">
+          <option value="all">All events</option>
+          <option value="bad">Failed sign-ins &amp; lockouts</option>
+          <option value="login">Sign-ins</option>
+          <option value="admin">Admin actions</option>
+        </select>
+      </div>
+      <div class="table-wrap"><table class="users events"><tbody id="events"></tbody></table></div>
+    </section>
+    <section class="admin-box" id="settings"></section>
+  </main>
+  <script src="/icons.js?v=21"></script>
+  <script src="/admin.js?v=21"></script>
+</body>
+</html>

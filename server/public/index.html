@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garnatah — Sign in</title>
+  <meta name="description" content="Garnatah — a private cloud drive.">
+  <link rel="preload" href="/fonts/UthmanTN1-Ver10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/logo.svg?v=21" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-180.png?v=21">
+</head>
+<body>
+  <div class="auth split">
+    <aside class="hero">
+      <div class="arch">
+        <div class="motto" lang="ar" dir="rtl" title="wa-lā ghāliba illā-llāh: There is no victor but God">ولا غالب إلا الله</div>
+        <img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">
+        <h1>Garnatah</h1>
+        <div class="ar" lang="ar" dir="rtl">غرناطة</div>
+        <p class="tag">Your private cloud. Your files, kept safe within the walls of the Alhambra.</p>
+        <div class="pills"><span>Private</span><span>Encrypted in transit</span><span>Two-factor sign-in</span></div>
+      </div>
+      <div class="foot memorial"><img src="/nasrid-flag.jpg" width="64" height="38" alt="Flag of the Nasrid Emirate of Granada" class="flag" title="“wa-lā ghāliba illā-llāh” — There is no victor but God. Motto of the Nasrid dynasty."><span>In the memory of Gharnāṭa — Granada, the last city of al-Andalus (1238–1492).</span></div>
+    </aside>
+    <div class="auth-main">
+    <!-- Sign in / Sign up / Forgot password -->
+    <form class="card" id="form" autocomplete="on">
+      <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+      <p class="sub" id="sub">Sign in to your Garnatah drive</p>
+      <div class="note hidden" id="note"></div>
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" required autocomplete="email">
+      <div id="passWrap">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" minlength="8" autocomplete="current-password">
+      </div>
+      <div id="confirmWrap" class="hidden">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" type="password" autocomplete="new-password">
+        <div class="hint">At least 8 characters. Avoid common passwords and your email name — a short phrase like “purple-kite-river” works well.</div>
+      </div>
+      <div class="forgot-link" id="forgotWrap"><a href="#" id="toForgot">Forgot password?</a></div>
+      <button class="primary" id="submit" type="submit">Sign in</button>
+      <div class="err" id="err"></div>
+      <div class="switch" id="switchWrap">
+        <span id="switchText">No account?</span> <a href="#" id="switch">Create one</a>
+      </div>
+    </form>
+
+    <!-- Two-factor step -->
+    <form class="card hidden" id="twofa" autocomplete="off">
+      <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+      <div class="big-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>Two-factor sign-in</h2>
+      <p class="sub" id="tfaText">Open your authenticator app (e.g. Aegis) and enter the code for Garnatah.</p>
+      <input id="tfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" class="code-input">
+      <input id="tfaRecovery" class="hidden" placeholder="xxxxx-xxxxx" autocomplete="off">
+      <button class="primary" id="tfaSubmit" type="submit">Verify</button>
+      <div class="err" id="tfaErr"></div>
+      <div class="switch"><a href="#" id="tfaToggle">Use a recovery code instead</a> · <a href="#" id="tfaBack">Back</a></div>
+    </form>
+
+    <!-- "Check your inbox" panel -->
+    <div class="card hidden" id="inbox">
+      <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+      <div class="big-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+      <h2 id="inboxTitle">Check your inbox</h2>
+      <p class="sub" id="inboxText"></p>
+      <button id="resend" type="button">Resend email</button>
+      <div class="err" id="inboxErr"></div>
+      <div class="switch"><a href="#" id="backToLogin">Back to sign in</a></div>
+    </div>
+      <div class="memorial mobile-only" hidden><img src="/nasrid-flag.jpg" width="46" height="27" alt="Flag of the Nasrid Emirate of Granada" class="flag"><span>In the memory of Gharnāṭa — the last city of al-Andalus (1238–1492).</span></div>
+    </div>
+  </div>
+  <script src="/auth.js?v=21"></script>
+</body>
+</html>

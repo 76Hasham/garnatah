@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Garnatah</string>
+  <string name="share_label">Upload to Garnatah</string>
+  <string name="clip_short">Clipboard</string>
+  <string name="clip_long">Clipboard from my PC</string>
+</resources>

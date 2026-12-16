@@ -1,0 +1,10 @@
+# Signing key and its passwords: never commit, keep a private backup
+keystore.properties
+*.jks
+*.keystore
+# Build output
+build/
+app/build/
+.gradle/
+local.properties
+*.apk

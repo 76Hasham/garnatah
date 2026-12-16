@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garnatah — Account &amp; security</title>
+  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="/logo.svg?v=21" type="image/svg+xml">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+    <div class="me"><a href="/drive" class="btn">← Back to my drive</a></div>
+  </header>
+  <main class="admin account">
+    <h1 class="page-title">Account &amp; security</h1>
+    <p class="muted" id="who"></p>
+
+    <section class="admin-box" id="secPassword">
+      <h2>Password</h2>
+      <form id="pwForm" class="stack">
+        <label>Current password<input type="password" id="pwCurrent" autocomplete="current-password" required></label>
+        <label>New password<input type="password" id="pwNext" autocomplete="new-password" minlength="8" required></label>
+        <label>Repeat new password<input type="password" id="pwNext2" autocomplete="new-password" minlength="8" required></label>
+        <div class="hint">At least 8 characters; common passwords and your email name aren’t allowed. Changing it signs out your other devices.</div>
+        <div><button class="primary" type="submit">Change password</button></div>
+        <div class="err" id="pwErr"></div>
+      </form>
+    </section>
+
+    <section class="admin-box" id="sec2fa"></section>
+
+    <section class="admin-box">
+      <div class="admin-head">
+        <h2>Where you’re signed in</h2>
+        <button id="revokeOthers">Sign out all other devices</button>
+      </div>
+      <div class="table-wrap"><table class="users"><tbody id="sessions"></tbody></table></div>
+    </section>
+
+    <section class="admin-box">
+      <h2>Recent security activity</h2>
+      <p class="muted">Sign-ins, password and 2FA changes on your account. Anything you don’t recognise? Change your password and sign out other devices.</p>
+      <div class="table-wrap"><table class="users events"><tbody id="events"></tbody></table></div>
+    </section>
+
+    <section class="admin-box danger-zone">
+      <h2>Delete account</h2>
+      <p class="muted">Permanently deletes your account and every file in it. This can’t be undone.</p>
+      <button class="danger" id="deleteAcc">Delete my account…</button>
+    </section>
+  </main>
+  <div class="modal hidden" id="modal"></div>
+  <script src="/icons.js?v=21"></script>
+  <script src="/account.js?v=21"></script>
+</body>
+</html>
