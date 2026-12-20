@@ -1111,9 +1111,9 @@ app.get('/api/admin/users', auth, adminOnly, (req, res) => {
   res.json({ users: db.prepare(`
     SELECT u.id, u.email, u.is_admin AS admin, u.disabled, u.email_verified AS verified, u.used_bytes AS used,
            u.quota_bytes AS quota, u.created_at, u.last_login, (u.totp_secret IS NOT NULL) AS twofa, u.clip_enabled AS clip,
-           (u.locked_until IS NOT NULL AND u.locked_until > ${Date.now()}) AS locked,
+           (u.locked_until IS NOT NULL AND u.locked_until > ?) AS locked,
            (SELECT COUNT(*) FROM files f WHERE f.user_id = u.id) AS files
-    FROM users u ORDER BY u.created_at`).all(), me: req.user.id });
+    FROM users u ORDER BY u.created_at`).all(now()), me: req.user.id });
 });
 
 app.patch('/api/admin/users/:id', auth, adminOnly, (req, res) => {
