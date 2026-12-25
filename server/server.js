@@ -1271,7 +1271,8 @@ app.get('/s/:token', (req, res) => {
 app.use(express.static(path.join(__dirname, 'public'), {
   extensions: ['html'],
   setHeaders(res, file) {
-    if (/\.apk$/.test(file) || /[\\/]app[\\/]version\.json$/.test(file)) res.set('Cache-Control', 'no-store');   // app updates: never serve a stale copy (Cloudflare included)
+    if (/\.(apk|exe)$/.test(file) || /[\\/]app[\\/](version|windows)\.json$/.test(file)) res.set('Cache-Control', 'no-store');   // app updates: never serve a stale copy (Cloudflare included)
+    if (/\.exe$/.test(file)) res.set({ 'Content-Type': 'application/octet-stream', 'Content-Disposition': 'attachment; filename="Garnatah-Setup.exe"' });
     else if (/\.(html|webmanifest)$/.test(file) || /sw\.js$/.test(file)) res.set('Cache-Control', 'no-cache');
     else res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   },

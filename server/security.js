@@ -84,6 +84,7 @@ function passwordProblem(pw, email) {
 
 // ---------- "Chrome on Windows" from a User-Agent ----------
 function deviceName(ua = '') {
+  if (/Garnatah-Windows/.test(ua)) return 'Garnatah app on Windows';
   if (/Garnatah-Android/.test(ua)) { const m = ua.match(/\(Android [^;]*; ([^)]*)\)/); return 'Garnatah app on ' + (m ? m[1].trim() : 'Android'); }
   const b = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /Brave/.test(ua) ? 'Brave'
     : /Firefox\//.test(ua) ? 'Firefox' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'

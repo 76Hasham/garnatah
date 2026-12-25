@@ -6,18 +6,18 @@
   <title>Garnatah — Sign in</title>
   <meta name="description" content="Garnatah — a private cloud drive.">
   <link rel="preload" href="/fonts/UthmanTN1-Ver10.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="stylesheet" href="/style.css?v=22">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#0a0a0b">
-  <link rel="icon" href="/logo.svg?v=21" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/apple-180.png?v=21">
+  <link rel="icon" href="/logo.svg?v=22" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-180.png?v=22">
 </head>
 <body>
   <div class="auth split">
     <aside class="hero">
       <div class="arch">
         <div class="motto" lang="ar" dir="rtl" title="wa-lā ghāliba illā-llāh: There is no victor but God">ولا غالب إلا الله</div>
-        <img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">
+        <img src="/logo.svg?v=22" width="26" height="26" alt="" class="logo">
         <h1>Garnatah</h1>
         <div class="ar" lang="ar" dir="rtl">غرناطة</div>
         <p class="tag">Your private cloud. Your files, kept safe within the walls of the Alhambra.</p>
@@ -28,7 +28,7 @@
     <div class="auth-main">
     <!-- Sign in / Sign up / Forgot password -->
     <form class="card" id="form" autocomplete="on">
-      <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+      <div class="brand"><img src="/logo.svg?v=22" width="26" height="26" alt="" class="logo">Garnatah</div>
       <p class="sub" id="sub">Sign in to your Garnatah drive</p>
       <div class="note hidden" id="note"></div>
       <label for="email">Email</label>
@@ -52,7 +52,7 @@
 
     <!-- Two-factor step -->
     <form class="card hidden" id="twofa" autocomplete="off">
-      <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+      <div class="brand"><img src="/logo.svg?v=22" width="26" height="26" alt="" class="logo">Garnatah</div>
       <div class="big-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
       <h2>Two-factor sign-in</h2>
       <p class="sub" id="tfaText">Open your authenticator app (e.g. Aegis) and enter the code for Garnatah.</p>
@@ -65,7 +65,7 @@
 
     <!-- "Check your inbox" panel -->
     <div class="card hidden" id="inbox">
-      <div class="brand"><img src="/logo.svg?v=21" width="26" height="26" alt="" class="logo">Garnatah</div>
+      <div class="brand"><img src="/logo.svg?v=22" width="26" height="26" alt="" class="logo">Garnatah</div>
       <div class="big-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
       <h2 id="inboxTitle">Check your inbox</h2>
       <p class="sub" id="inboxText"></p>
@@ -73,9 +73,23 @@
       <div class="err" id="inboxErr"></div>
       <div class="switch"><a href="#" id="backToLogin">Back to sign in</a></div>
     </div>
+    <!-- Download the apps (shown once /app/version.json or /app/windows.json exists) -->
+    <div class="get-apps" id="getApps" hidden>
+      <div class="get-apps-title">Get the Garnatah app</div>
+      <div class="get-apps-row">
+        <a class="app-btn" id="appAndroid" href="/Garnatah.apk" download hidden>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+          <span><b>Android</b><small id="appAndroidVer">APK</small></span>
+        </a>
+        <a class="app-btn" id="appWindows" href="/app/Garnatah-Setup.exe" download hidden>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+          <span><b>Windows</b><small id="appWindowsVer">Installer</small></span>
+        </a>
+      </div>
+    </div>
       <div class="memorial mobile-only" hidden><img src="/nasrid-flag.jpg" width="46" height="27" alt="Flag of the Nasrid Emirate of Granada" class="flag"><span>In the memory of Gharnāṭa — the last city of al-Andalus (1238–1492).</span></div>
     </div>
   </div>
-  <script src="/auth.js?v=21"></script>
+  <script src="/auth.js?v=22"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Garnatah for Windows: a small native window around https://garnatah.site (Microsoft Edge WebView2).
+    Targets .NET Framework 4.8, which is built into Windows 10 and 11, so users don't need to install any runtime.
+    Version lives only in version.txt (build-windows.ps1 passes it in as /p:Version=...).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Garnatah</AssemblyName>
+    <RootNamespace>Garnatah.Desktop</RootNamespace>
+    <ApplicationIcon>garnatah.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>1.0.0</Version>
+    <Product>Garnatah</Product>
+    <Company>Garnatah</Company>
+    <Description>Garnatah - your private cloud drive</Description>
+    <Copyright>Garnatah</Copyright>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- The repo uses SHA-256 Git objects, which the SDK's Source Link reader can't open yet; it isn't needed for this app. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+</Project>

@@ -1,8 +1,8 @@
 // PhoneDrive service worker: makes the app installable and shows an offline page.
 // Network first, so updates appear immediately; the cache is only a fallback.
 // Files, uploads and the API are never cached.
-const CACHE = 'garnatah-v22';
-const SHELL = ['/drive', '/', '/style.css', '/drive.js', '/auth.js', '/manifest.webmanifest', '/icons/icon-192.png?v=21', '/logo.svg?v=21', '/offline.html'];
+const CACHE = 'garnatah-v23';
+const SHELL = ['/drive', '/', '/style.css', '/drive.js', '/auth.js', '/manifest.webmanifest', '/icons/icon-192.png?v=22', '/logo.svg?v=22', '/offline.html'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -320,7 +320,7 @@ tbody tr:hover { background: var(--hover); }
 .arch .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: auto; }
 .arch .pills span { font-size: 12px; border: 1px solid rgba(201,54,127,0.472); color: var(--accent-text); border-radius: 20px; padding: 3px 10px; }
 .hero .foot { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12.5px; color: var(--muted); padding: 0 20px; }
-.auth-main { display: grid; place-items: center; padding: 30px 20px; }
+.auth-main { display: grid; place-items: center; align-content: center; gap: 18px; padding: 30px 20px; }
 .auth.split .card .brand { display: none; }
 @media (max-width: 860px) {
   .auth.split { grid-template-columns: 1fr; }
@@ -330,7 +330,7 @@ tbody tr:hover { background: var(--hover); }
   .arch h1 { font-size: 30px; }
   .arch .ar { font-size: 22px; }
   .arch .pills, .hero .foot { display: none; }
-  .auth-main { padding: 18px 14px 30px; place-items: start center; }
+  .auth-main { padding: 18px 14px 30px; place-items: start center; align-content: start; }
 }
 input[type=checkbox] { accent-color: var(--accent); }
 
@@ -500,3 +500,16 @@ body.mv-open { overflow: hidden; }
 .clip-meta button .ico { width: 15px; height: 15px; }
 
 .clip-off { text-align: center; padding: 28px 16px; }
+
+/* ---------- "Get the app" buttons on the sign-in page ---------- */
+.get-apps { width: 100%; max-width: 380px; text-align: center; }
+.get-apps[hidden], .app-btn[hidden] { display: none; }
+.get-apps-title { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.get-apps-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.app-btn { flex: 1 1 150px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel); color: var(--text); text-decoration: none; transition: border-color .15s, background .15s; }
+.app-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.app-btn .ico { width: 26px; height: 26px; color: var(--accent-text); flex: none; }
+.app-btn span { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
+.app-btn b { font-size: 14px; }
+.app-btn small { font-size: 11.5px; color: var(--muted); white-space: nowrap; }

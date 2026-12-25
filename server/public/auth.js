@@ -130,3 +130,18 @@ fetch('/api/me').then((r) => { if (r.ok) location.href = '/drive'; });
 fetch('/api/config').then((r) => r.json()).then((c) => { if (!c.allowSignup) $('switchWrap').classList.add('hidden'); });
 if (location.hash === '#signup') setMode('signup');
 { const m = new URLSearchParams(location.search).get('mode'); if (m === 'signup' || m === 'forgot') setMode(m); }   // links from the Android app
+
+// "Get the app" buttons: shown only for apps that have been published (version files written by the build scripts).
+function showApp(jsonUrl, btn, ver) {
+  return fetch(jsonUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+    if (!v || !v.versionName) return false;
+    const mb = v.size ? ` · ${(v.size / 1048576).toFixed(1)} MB` : '';
+    $(ver).textContent = `Version ${v.versionName}${mb}`;
+    $(btn).hidden = false;
+    return true;
+  }).catch(() => false);
+}
+Promise.all([
+  showApp('/app/version.json', 'appAndroid', 'appAndroidVer'),
+  showApp('/app/windows.json', 'appWindows', 'appWindowsVer'),
+]).then((r) => { if (r.some(Boolean)) $('getApps').hidden = false; });
